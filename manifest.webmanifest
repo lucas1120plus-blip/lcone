@@ -1,0 +1,18 @@
+{
+  "name": "LC One — Painel Financeiro & FocoDia",
+  "short_name": "LC One",
+  "description": "Ecossistema de organização financeira (Regra 50-30-20, Cartões, Metas SMART), rotina FocoDia e Portal Contábil.",
+  "start_url": "./app.html",
+  "display": "standalone",
+  "background_color": "#14171A",
+  "theme_color": "#10B981",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/img/hero-logo-3d.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

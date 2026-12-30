@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LC One — Ecossistema de Inteligência Financeira, Contábil &amp; Linha Signature</title>
+  <meta name="description" content="LC One conecta App FocoDia, Minicurso de Controle Financeiro em 8 passos, Sistema Contábil Integrado e a Coleção Signature 2026 em um só ecossistema." />
+  <meta property="og:title" content="LC One — Ecossistema de Inteligência Financeira e Contábil" />
+  <meta property="og:description" content="Clareza financeira, controle total e vestuário executivo Signature em um único ecossistema." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314171A'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%2310B981' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2310B981' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='26'%3ELC%3C/text%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- 1. HEADER FIXO -->
+  <header id="siteHeader" class="site-header fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-[#1C1F22]/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center font-extrabold text-emerald-400 tracking-tighter group-hover:bg-emerald-500/25 transition">
+          LC
+        </div>
+        <div>
+          <span class="text-lg font-bold tracking-tight text-white">LC One</span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-emerald-400/90 font-medium">Ecossistema</span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm text-gray-300 font-medium" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-link hover:text-white">Início</a>
+        <a href="#ecossistema" class="nav-link hover:text-white">Ecossistema</a>
+        <a href="#catalogo" class="nav-link hover:text-emerald-300 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          Catálogo Signature
+        </a>
+        <a href="#minicurso" class="nav-link hover:text-white">Minicurso</a>
+        <a href="#contabil" class="nav-link hover:text-white">Contábil</a>
+        <a href="#integracao" class="nav-link hover:text-white">Integração</a>
+        <a href="#contato" class="nav-link hover:text-white">Contato</a>
+      </nav>
+
+      <!-- Ações do Topo -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          type="button"
+          data-open-cart
+          class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-gray-100 font-medium transition"
+          aria-label="Abrir sacola de pedidos"
+        >
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Sacola</span>
+          <span data-cart-count class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-emerald-500 text-[#0B1210] text-xs font-bold">0</span>
+        </button>
+
+        <button
+          type="button"
+          data-open-login
+          class="hidden sm:inline-flex px-3.5 py-2 text-sm font-medium text-gray-200 hover:text-white transition"
+        >
+          Entrar
+        </button>
+
+        <a href="app.html" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B1210] text-sm font-bold transition shadow-lg shadow-emerald-500/20">
+          Acessar Painel
+        </a>
+
+        <!-- Botão Menu Mobile -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 transition"
+          aria-label="Abrir menu de navegação"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE DRAWER -->
+  <div id="mobileDrawer" class="fixed inset-0 z-[65] hidden lg:hidden">
+    <div id="mobileMenuBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <aside class="relative ml-auto w-72 max-w-[85vw] h-full bg-[#14171A] border-l border-white/10 flex flex-col justify-between p-6 shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center font-extrabold text-emerald-400 text-sm">LC</div>
+            <span class="font-bold text-white">LC One</span>
+          </div>
+          <button id="closeMobileMenuBtn" type="button" class="text-gray-400 hover:text-white text-2xl leading-none" aria-label="Fechar menu">&times;</button>
+        </div>
+
+        <nav class="mt-6 flex flex-col gap-1.5 text-sm font-medium text-gray-200">
+          <a href="#inicio" class="px-3.5 py-2.5 rounded-xl hover:bg-white/5 hover:text-emerald-300 transition">Início</a>
+          <a href="#ecossistema" class="px-3.5 py-2.5 rounded-xl hover:bg-white/5 hover:text-emerald-300 transition">Ecossistema</a>
+          <a href="#catalogo" class="px-3.5 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Catálogo Signature 2026</a>
+          <a href="#minicurso" class="px-3.5 py-2.5 rounded-xl hover:bg-white/5 hover:text-emerald-300 transition">Minicurso (8 Passos)</a>
+          <a href="#contabil" class="px-3.5 py-2.5 rounded-xl hover:bg-white/5 hover:text-emerald-300 transition">Sistema Contábil</a>
+          <a href="#integracao" class="px-3.5 py-2.5 rounded-xl hover:bg-white/5 hover:text-emerald-300 transition">Integração &amp; SSO</a>
+          <a href="#contato" class="px-3.5 py-2.5 rounded-xl hover:bg-white/5 hover:text-emerald-300 transition">Contato</a>
+        </nav>
+      </div>
+
+      <div class="pt-5 border-t border-white/10 space-y-2.5">
+        <a href="app.html" class="block w-full text-center py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B1210] text-sm font-bold transition">
+          Acessar Painel Financeiro
+        </a>
+        <button id="mobileLoginBtn" type="button" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-semibold text-white transition">
+          Entrar (SSO)
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- 2. SEÇÃO HERO (60/40) -->
+    <section id="inicio" class="relative pt-32 pb-20 md:pt-40 md:pb-28 hero-glow bg-grid-pattern">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- 60% Principal -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Hub Unificado: App FocoDia · Minicurso · Sistema Contábil · Signature 2026
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.07] text-white">
+            Clareza financeira e <span class="text-emerald-400">controle total</span> em um só ecossistema.
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed font-light">
+            A LC One conecta organização diária, educação prática, inteligência contábil com login único e vestuário executivo minimalista. Elimine o desperdício, automatize sua rotina e tome decisões com precisão.
+          </p>
+
+          <div class="flex flex-wrap gap-3.5 pt-2">
+            <a href="app.html" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B1210] font-bold transition shadow-lg shadow-emerald-500/20">
+              Abrir Painel Financeiro
+            </a>
+            <a href="#catalogo" class="px-6 py-3.5 rounded-xl bento-card text-white font-medium hover:text-emerald-300">
+              Ver Catálogo Signature 2026
+            </a>
+          </div>
+        </div>
+
+        <!-- 40% Visual 3D Oficial -->
+        <div class="lg:col-span-5 reveal">
+          <div class="bento-card p-5 relative overflow-hidden flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-xs text-gray-400">
+              <span class="font-mono text-emerald-400 font-semibold">LC-ONE // HUB 2026</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px]">SSO · Open Finance</span>
+            </div>
+
+            <button
+              type="button"
+              data-lightbox-src="assets/img/hero-logo-3d.jpg"
+              data-lightbox-caption="Identidade Oficial 3D — Ecossistema LC One"
+              class="group relative rounded-2xl overflow-hidden border border-emerald-500/25 aspect-square sm:aspect-[4/3] bg-[#14171A] animate-float-slow focus:outline-none"
+              aria-label="Ampliar emblema 3D LC One"
+            >
+              <img
+                src="assets/img/hero-logo-3d.jpg"
+                alt="Emblema 3D Oficial LC One"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+            </button>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl bg-white/5 border border-white/10 py-2.5 px-2">
+                <div class="text-sm font-bold text-white">3 Pilares</div>
+                <div class="text-[10px] text-gray-400">Integrados</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 py-2.5 px-2">
+                <div class="text-sm font-bold text-emerald-400">8 Passos</div>
+                <div class="text-[10px] text-gray-400">Minicurso</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 py-2.5 px-2">
+                <div class="text-sm font-bold text-white">LGPD</div>
+                <div class="text-[10px] text-gray-400">Somente leitura</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HUB DO ECOSSISTEMA (BENTO GRID) -->
+    <section id="ecossistema" class="py-20 border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6">
+        <div class="max-w-2xl mb-12 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">Hub do Ecossistema</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Tudo conectado em uma única conta</h2>
+          <p class="text-gray-400 mt-3 text-sm sm:text-base">Acesse suas ferramentas de rotina, educação financeira e gestão contábil a partir do painel unificado LC One.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- App FocoDia com Visual Real -->
+          <div class="md:col-span-6 bento-card p-7 flex flex-col justify-between gap-6 reveal">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">App Pessoal</span>
+                <span class="text-[11px] font-mono text-gray-400">06:00 — 22:00</span>
+              </div>
+              <h3 class="text-2xl font-bold text-white">App FocoDia &amp; Finanças</h3>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Organize sua rotina diária das 06:00 às 22:00 e acompanhe hábitos essenciais e disciplina financeira no mesmo fluxo visual.
+              </p>
+              <button
+                type="button"
+                data-lightbox-src="assets/img/ecossistema-focodia.jpg"
+                data-lightbox-caption="App FocoDia & Finanças — Ecossistema LC One"
+                class="group block w-full rounded-2xl overflow-hidden border border-white/10 aspect-[16/10] bg-[#14171A] focus:outline-none"
+              >
+                <img
+                  src="assets/img/ecossistema-focodia.jpg"
+                  alt="Interface visual do App FocoDia e Finanças LC One"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+              </button>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-sm">
+              <span class="text-gray-400">Rotina &amp; Hábitos</span>
+              <a href="app.html#focodia" class="text-emerald-400 font-semibold hover:text-emerald-300 transition">Abrir App FocoDia →</a>
+            </div>
+          </div>
+
+          <!-- Minicurso + Destaques -->
+          <div class="md:col-span-6 flex flex-col gap-6">
+            <div class="bento-card p-7 flex-1 flex flex-col justify-between reveal">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold mb-4">Educação Prática</span>
+                <h3 class="text-2xl font-bold text-white">Minicurso de Controle Financeiro LC One</h3>
+                <p class="text-gray-300 text-sm mt-3 leading-relaxed">
+                  Metodologia direta em 8 passos práticos: diagnóstico de gastos, regra 50-30-20, uso inteligente do cartão de crédito, reserva de emergência, metas SMART e ritual semanal de 10 minutos.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-sm">
+                <span class="text-gray-400">Formato Bento Grid 16:9 + PDF</span>
+                <a href="#minicurso" class="text-emerald-400 font-semibold hover:text-emerald-300 transition">Ver os 8 módulos →</a>
+              </div>
+            </div>
+
+            <div class="bento-card p-7 flex flex-col justify-between reveal">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-semibold mb-3">Identidade &amp; Lifestyle</span>
+                <h3 class="text-xl font-bold text-white">Coleção Signature 2026</h3>
+                <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                  Camisas sociais executivas, linha de camisetas em 3 níveis e acessórios minimalistas de mesa com assinatura oficial LC One.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-sm">
+                <span class="text-gray-400">Inclui Lote Founders (01/10)</span>
+                <a href="#catalogo" class="text-emerald-400 font-semibold hover:text-emerald-300 transition">Explorar catálogo →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sistema Contábil Integrado -->
+          <div id="contabil" class="md:col-span-12 bento-card p-7 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center reveal">
+            <div class="lg:col-span-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-semibold mb-4">Gestão &amp; Contabilidade</span>
+              <h3 class="text-2xl font-bold text-white">Sistema Contábil Integrado</h3>
+              <p class="text-gray-300 text-sm mt-3 leading-relaxed max-w-2xl">
+                Mapeamento automático das categorias do aplicativo para um Plano de Contas contábil. Exportação padronizada em OFX, CSV e PDF, além do Portal do Contador com acesso somente leitura para fechamento mensal e auditoria.
+              </p>
+              <div class="mt-4">
+                <a href="app.html#contabil" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                  Abrir Portal Contábil &amp; Exportação →
+                </a>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="rounded-xl bg-black/25 border border-white/10 p-4">
+                <div class="text-emerald-400 font-bold text-lg">OFX / CSV</div>
+                <div class="text-xs text-gray-400 mt-1">Exportação limpa</div>
+              </div>
+              <div class="rounded-xl bg-black/25 border border-white/10 p-4">
+                <div class="text-white font-bold text-lg">Webhooks</div>
+                <div class="text-xs text-gray-400 mt-1">Envio conciliado</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATÁLOGO OFICIAL — LINHA SIGNATURE 2026 -->
+    <section id="catalogo" class="py-24 border-t border-white/5 bg-[#14171A]/65">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div class="max-w-2xl">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">Catálogo Oficial · Linha Signature 2026</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Vestuário Executivo, Camisetas Premium &amp; Acessórios</h2>
+            <p class="text-gray-400 mt-3 text-sm sm:text-base leading-relaxed">
+              Peças criadas com design minimalista, tecidos selecionados e a identidade oficial LC One. Selecione tamanho, cor ou linha e envie seu pedido direto pelo WhatsApp ou pela Sacola.
+            </p>
+          </div>
+
+          <a
+            href="assets/docs/Catalogo_LC_One.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-medium text-white transition shrink-0"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Abrir Catálogo Completo (PDF)
+          </a>
+        </div>
+
+        <!-- DESTAQUE: BANNER COLEÇÃO SIGNATURE (3 LINHAS) -->
+        <article class="bento-card p-6 md:p-8 mb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+          <div class="lg:col-span-6">
+            <button
+              type="button"
+              data-lightbox-src="assets/img/colecao-signature-banner.jpg"
+              data-lightbox-caption="LC One — Coleção Signature: Básica Essential, Média Executive e Avançada Founders (01/10 a 10/10)"
+              class="group relative block w-full rounded-2xl overflow-hidden border border-white/10 bg-[#14171A] aspect-[16/9] focus:outline-none"
+            >
+              <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-[#14171A]/90 backdrop-blur-sm text-emerald-400 text-[10px] font-mono font-semibold border border-emerald-500/30">
+                COLEÇÃO SIGNATURE · 3 LINHAS
+              </span>
+              <img
+                src="assets/img/colecao-signature-banner.jpg"
+                alt="LC One — Coleção Signature: Básica Essential, Média Executive e Avançada Founders (01/10 a 10/10)"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"
+              />
+            </button>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col justify-between space-y-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold mb-3">Edição Signature 2026</span>
+              <h3 class="text-2xl sm:text-3xl font-bold text-white">Linha de Camisetas &amp; Coleção Signature</h3>
+              <p class="text-gray-300 text-sm mt-2 leading-relaxed">
+                Três níveis de acabamento pensados para cada fase da sua jornada, incluindo o lote numerado exclusivo <strong class="text-white">Founders (01/10 a 10/10)</strong> com a nova cor Azul Clara.
+              </p>
+
+              <div class="mt-4 space-y-2 text-xs text-gray-300">
+                <div class="flex items-center justify-between py-2 border-b border-white/10 gap-3">
+                  <span class="font-semibold text-white">Básica — Essential</span>
+                  <span class="text-gray-400 text-right">Preto &amp; Branco · Minicurso 8 Passos</span>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-white/10 gap-3">
+                  <span class="font-semibold text-white">Média — Executive</span>
+                  <span class="text-gray-400 text-right">Azul-Marinho, Chumbo, Oliva</span>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-white/10 gap-3">
+                  <span class="font-semibold text-emerald-400">Avançada — Founders (01/10 a 10/10)</span>
+                  <span class="text-gray-300 text-right">Acesso total + Azul Clara</span>
+                </div>
+              </div>
+
+              <div class="pt-4">
+                <span class="block text-xs text-gray-400 mb-2">Selecione a linha desejada:</span>
+                <div id="featuredLineOptions" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="block text-[10px] uppercase tracking-wider text-gray-400">Investimento</span>
+                <span class="text-lg font-bold text-white">Sob consulta</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button id="featuredAddBagBtn" type="button" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-white transition">
+                  + Adicionar à sacola
+                </button>
+                <button id="featuredWaBtn" type="button" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B1210] text-xs font-bold transition shadow-lg shadow-emerald-500/20">
+                  Reservar no WhatsApp
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- BARRA DE FILTROS DO CATÁLOGO -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 reveal">
+          <div id="filterBar" class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar produtos por categoria">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium">Todos (6)</button>
+            <button type="button" data-filter="social" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium">Camisas Sociais</button>
+            <button type="button" data-filter="camiseta" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium">Camisetas</button>
+            <button type="button" data-filter="desk" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium">Acessórios Desk</button>
+            <button type="button" data-filter="founders" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium">Lote Founders</button>
+          </div>
+          <span class="text-xs text-gray-400">Clique nas fotos para ampliar em alta definição</span>
+        </div>
+
+        <!-- GRADE DINÂMICA DE PRODUTOS -->
+        <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 5. VITRINE DOS 8 PASSOS DO MINICURSO -->
+    <section id="minicurso" class="py-20 border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6">
+        <div class="max-w-2xl mb-12 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">Minicurso · 8 Passos</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Domine suas finanças em 8 passos práticos</h2>
+          <p class="text-gray-400 mt-3 text-sm sm:text-base">Um roteiro objetivo, sem jargões complexos, para sair do descontrole e criar um ritual sustentável de clareza financeira.</p>
+        </div>
+        <div id="minicursoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal"></div>
+      </div>
+    </section>
+
+    <!-- 6. FLUXO DE INTEGRAÇÃO TÉCNICA -->
+    <section id="integracao" class="py-20 border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6">
+        <div class="max-w-2xl mb-12 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">Arquitetura &amp; Integração</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Login único (SSO) e dados sincronizados</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+          <div class="bento-card p-6">
+            <div class="text-emerald-400 font-bold text-sm">1. SSO / OAuth2</div>
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed">Autenticação unificada entre site comercial, área do assinante e aplicativo mobile.</p>
+          </div>
+          <div class="bento-card p-6">
+            <div class="text-emerald-400 font-bold text-sm">2. API Gateway</div>
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed">Camada modular versionada (PostgreSQL + Redis) para filas e sincronização em tempo real.</p>
+          </div>
+          <div class="bento-card p-6">
+            <div class="text-emerald-400 font-bold text-sm">3. Open Finance &amp; IA</div>
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed">Conexão somente leitura (Pluggy/Belvo/Celcoin) com categorização automática por IA.</p>
+          </div>
+          <div class="bento-card p-6">
+            <div class="text-emerald-400 font-bold text-sm">4. Portal do Contador</div>
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed">Acesso de leitura para fechamento mensal, auditoria e exportação OFX/CSV/PDF.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONVERSÃO & FORMULÁRIO DE ATENDIMENTO -->
+    <section id="contato" class="py-20 border-t border-white/5">
+      <div class="max-w-5xl mx-auto px-5 sm:px-6 reveal">
+        <div class="bento-card-static p-8 sm:p-12 border-emerald-500/30 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">Atendimento LC One</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">Pronto para começar com a LC One?</h2>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              Fale com nossa equipe para ativar seu acesso ao ecossistema, reservar peças da Coleção Signature 2026 ou agendar uma consultoria financeira e contábil.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a
+                data-wa-direct-link
+                href="https://wa.me/5562991924117"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B1210] text-sm font-bold transition shadow-lg shadow-emerald-500/20"
+              >
+                WhatsApp Direto
+              </a>
+              <a
+                data-email-link
+                href="mailto:lucas1120plus@gmail.com"
+                class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm text-white font-medium transition"
+              >
+                Enviar E-mail
+              </a>
+            </div>
+          </div>
+
+          <form id="contactForm" class="lg:col-span-6 rounded-2xl bg-black/25 border border-white/10 p-6 space-y-4">
+            <div>
+              <label for="contactName" class="block text-xs text-gray-300 font-medium mb-1.5">Seu nome</label>
+              <input
+                id="contactName"
+                type="text"
+                required
+                placeholder="Como podemos te chamar?"
+                class="w-full px-4 py-2.5 rounded-xl bg-[#14171A] border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400 transition"
+              />
+            </div>
+
+            <div>
+              <label for="contactTopic" class="block text-xs text-gray-300 font-medium mb-1.5">Interesse principal</label>
+              <select
+                id="contactTopic"
+                class="w-full px-4 py-2.5 rounded-xl bg-[#14171A] border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400 transition"
+              >
+                <option value="Coleção Signature 2026 (Pedidos/Reserva)">Coleção Signature 2026 (Pedidos/Reserva)</option>
+                <option value="Acesso ao Ecossistema LC One (App FocoDia)">Acesso ao Ecossistema LC One (App FocoDia)</option>
+                <option value="Minicurso de Controle Financeiro (8 Passos)">Minicurso de Controle Financeiro (8 Passos)</option>
+                <option value="Sistema Contábil &amp; Consultoria">Sistema Contábil &amp; Consultoria</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contactMessage" class="block text-xs text-gray-300 font-medium mb-1.5">Mensagem (opcional)</label>
+              <textarea
+                id="contactMessage"
+                rows="3"
+                placeholder="Conte brevemente o que você precisa..."
+                class="w-full px-4 py-2.5 rounded-xl bg-[#14171A] border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400 transition resize-none"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B1210] font-bold text-sm transition shadow-lg shadow-emerald-500/20">
+              Enviar mensagem pelo WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-10 bg-[#14171A]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div>© 2026 LC One · Todos os direitos reservados.</div>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="#inicio" class="hover:text-white transition">Início</a>
+        <a href="#ecossistema" class="hover:text-white transition">Ecossistema</a>
+        <a href="#catalogo" class="text-emerald-400 hover:text-emerald-300 transition">Catálogo Signature</a>
+        <a href="#minicurso" class="hover:text-white transition">Minicurso</a>
+        <a href="#contato" class="hover:text-white transition">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWER DA SACOLA DE COMPRAS -->
+  <div id="cartDrawer" class="fixed inset-0 z-[70] hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+    <aside class="relative ml-auto w-full max-w-md h-full bg-[#14171A] border-l border-white/10 flex flex-col shadow-2xl">
+      <div class="p-6 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-white">Sua Sacola LC One</h3>
+          <p class="text-xs text-gray-400">Monte seu pedido e finalize pelo WhatsApp</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="text-gray-400 hover:text-white text-2xl leading-none" aria-label="Fechar sacola">&times;</button>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-3.5"></div>
+
+      <div class="p-6 border-t border-white/10 space-y-3 bg-[#1C1F22]/80">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-gray-300">Total estimado</span>
+          <span id="cartTotal" class="font-bold text-white">Sob consulta</span>
+        </div>
+        <button id="checkoutCartBtn" type="button" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-[#0B1210] font-bold text-sm transition shadow-lg shadow-emerald-500/20">
+          Finalizar pedido pelo WhatsApp
+        </button>
+        <button id="clearCartBtn" type="button" class="hidden w-full py-2 text-xs text-gray-400 hover:text-red-300 transition">
+          Esvaziar sacola
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- LIGHTBOX DE IMAGENS -->
+  <div id="lightbox" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <button id="closeLightboxBtn" type="button" class="absolute top-5 right-6 text-white/80 hover:text-white text-3xl leading-none" aria-label="Fechar imagem ampliada">&times;</button>
+    <div class="max-w-5xl w-full space-y-3 text-center">
+      <img id="lightboxImg" src="" alt="" class="max-h-[82vh] mx-auto rounded-2xl border border-white/15 shadow-2xl object-contain" />
+      <p id="lightboxCaption" class="text-sm text-gray-300"></p>
+    </div>
+  </div>
+
+  <!-- MODAL DE LOGIN (SSO) -->
+  <div id="loginModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bento-card-static w-full max-w-md p-8 relative bg-[#1C1F22] shadow-2xl">
+      <button id="closeLoginBtn" type="button" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl leading-none" aria-label="Fechar login">&times;</button>
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center font-extrabold text-emerald-400 text-sm">LC</div>
+        <h3 class="text-xl font-bold text-white">Acesso Unificado LC One</h3>
+      </div>
+      <p class="text-xs text-gray-400">Entre com sua conta única (SSO / OAuth2) para acessar App FocoDia, Minicurso e Portal Contábil.</p>
+
+      <form id="loginForm" class="mt-6 space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-xs text-gray-300 mb-1">E-mail</label>
+          <input id="loginEmail" type="email" required placeholder="voce@exemplo.com" class="w-full px-4 py-2.5 rounded-xl bg-black/30 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs text-gray-300 mb-1">Senha</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-black/30 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400" />
+        </div>
+        <div id="loginFeedback" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-xs text-emerald-200 leading-relaxed"></div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B1210] font-bold text-sm transition">
+          Entrar no Painel
+        </button>
+        <a href="app.html" class="block w-full text-center py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200 transition">
+          Acessar direto o Painel Local (PWA) →
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONTAINER DE NOTIFICAÇÕES (TOASTS) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
